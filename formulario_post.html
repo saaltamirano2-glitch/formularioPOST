@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Turístico - Método POST</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fef9f4;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            background-color: #ef6c00;
+            color: white;
+            padding: 15px;
+        }
+        form {
+            background: white;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        textarea { resize: vertical; height: 80px; }
+        .radio-group, .checkbox-group {
+            margin-top: 10px;
+        }
+        input[type="submit"], input[type="reset"] {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        input[type="submit"] { background-color: #e65100; }
+        input[type="reset"] { background-color: #b71c1c; }
+    </style>
+</head>
+<body>
+
+    <h1>Registro de Sitios Turísticos (Método POST)</h1>
+
+    <form action="procesar_post.php" method="POST" enctype="multipart/form-data">
+        <!-- Campo de texto -->
+        <label for="nombre">Nombre del sitio turístico:</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Quilotoa" required>
+
+        <!-- Área de texto -->
+        <label for="descripcion">Descripción del sitio turístico:</label>
+        <textarea id="descripcion" name="descripcion" placeholder="Breve reseña histórica o características del lugar." required></textarea>
+
+        <!-- Lista desplegable -->
+        <label for="provincia">Provincia:</label>
+        <select id="provincia" name="provincia" required>
+            <option value="">Seleccione una provincia</option>
+            <option value="Pichincha">Pichincha</option>
+            <option value="Cotopaxi">Cotopaxi</option>
+            <option value="Tungurahua">Tungurahua</option>
+            <option value="Imbabura">Imbabura</option>
+            <option value="Loja">Loja</option>
+            <option value="Guayas">Guayas</option>
+            <option value="Manabí">Manabí</option>
+        </select>
+
+        <!-- Botones de opción -->
+        <label>Tipo de turismo:</label>
+        <div class="radio-group">
+            <label><input type="radio" name="tipo" value="Natural" required> Natural</label>
+            <label><input type="radio" name="tipo" value="Cultural"> Cultural</label>
+            <label><input type="radio" name="tipo" value="Aventura"> Aventura</label>
+            <label><input type="radio" name="tipo" value="Gastronómico"> Gastronómico</label>
+        </div>
+
+        <!-- Casillas de verificación -->
+        <label>Servicios disponibles:</label>
+        <div class="checkbox-group">
+            <label><input type="checkbox" name="servicios[]" value="Guía turística"> Guía turística</label>
+            <label><input type="checkbox" name="servicios[]" value="Hospedaje"> Hospedaje</label>
+            <label><input type="checkbox" name="servicios[]" value="Alimentación"> Alimentación</label>
+            <label><input type="checkbox" name="servicios[]" value="Transporte"> Transporte</label>
+        </div>
+
+        <!-- Carga de archivo -->
+        <label for="imagen">Imagen representativa:</label>
+        <input type="file" id="imagen" name="imagen" accept="image/*" required>
+
+        <!-- Correo electrónico -->
+        <label for="correo">Correo de contacto:</label>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+
+        <!-- Fecha -->
+        <label for="fecha">Fecha de registro:</label>
+        <input type="date" id="fecha" name="fecha" required>
+
+        <!-- Botones -->
+        <input type="submit" value="Enviar Registro">
+        <input type="reset" value="Limpiar Formulario">
+    </form>
+
+</body>
+</html>
